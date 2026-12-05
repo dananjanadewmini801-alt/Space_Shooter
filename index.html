@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3D Space Shooter</title>
+    <!-- CSS ෆයිල් එක ලින්ක් කිරීම -->
+    <link rel="stylesheet" href="./src/style.css">
+  </head>
+  <body>
+    <!-- 1. Start Screen UI -->
+    <div id="uiContainer">
+      <img src="/title.png" class="game-title" alt="Space Shooter">
+      <button id="startBtn">START MISSION</button>
+    </div>
+
+    <!-- 2. Ship Selection (Hangar) Menu -->
+    <div id="hangarMenu" style="display: none; opacity: 0;">
+      
+      <!-- දකුණු පැත්තේ අයිකන් ග්‍රිඩ් එක -->
+      <div class="right-action-grid">
+        <div class="action-item"><div class="icon-box"><img src="/public/shop.png" class="action-icon"></div><span>SHOP</span></div>
+        <div class="action-item"><div class="icon-box"><img src="/public/free-coins.png" class="action-icon"></div><span>FREE COINS</span></div>
+        <div class="action-item"><div class="icon-box"><img src="/public/share.png" class="action-icon"></div><span>SHARE</span></div>
+        <div class="action-item"><div class="icon-box"><img src="/public/rate-us.png" class="action-icon"></div><span>RATE US</span></div>
+        <div class="action-item"><div class="icon-box"><img src="/public/no-ads.png" class="action-icon"></div><span>NO ADS</span></div>
+        <div class="action-item"><div class="icon-box"><img src="/public/daily-gift.png" class="action-icon"></div><span>DAILY GIFT</span></div>
+        <div class="action-item"><div class="icon-box"><img src="/public/rewards.png" class="action-icon"></div><span>REWARDS</span></div>
+        <div class="action-item"></div>
+        <div class="action-item"><div class="icon-box"><img src="/public/vip.png" class="action-icon"></div><span>VIP PACKS</span></div>
+      </div>
+
+      <!-- යටින් දකුණු පැත්තේ තියෙන Currency/Resource Bar එක -->
+      <div class="resource-bar-container">
+          <div class="resource-item energy">
+              <div class="res-icon">⚡</div>
+              <span class="res-value">150</span>
+              <button class="res-add">+</button>
+          </div>
+          <div class="resource-item coins">
+              <div class="res-icon">C</div>
+              <span class="res-value">9,000,000</span>
+              <button class="res-add">+</button>
+          </div>
+          <div class="resource-item gems">
+              <div class="res-icon">💎</div>
+              <span class="res-value">6,900</span>
+              <button class="res-add">+</button>
+          </div>
+      </div>
+
+      <!-- වම් පැත්තේ යටින් තියෙන Back බොත්තම -->
+      <button id="backBtn" class="back-btn">
+          <span class="back-icon">↩</span>
+      </button>
+
+      <!-- Exit Popup එක (මුලින්ම සැඟවී ඇත) -->
+      <div id="exitPopup" class="popup-overlay" style="display: none;">
+          <div class="popup-box">
+              <div class="popup-header">EXIT</div>
+              <div class="popup-content">
+                  <p>DO YOU WANT TO QUIT ?</p>
+                  <div class="popup-buttons">
+                      <button id="btnNo" class="popup-btn btn-blue">NO</button>
+                      <button id="btnYes" class="popup-btn btn-red">YES</button>
+                  </div>
+              </div>
+          </div>
+      </div>
+
+      <!-- Top Navigation Bar එක -->
+      <div class="main-nav-bar">
+          <div class="nav-item" data-target="screen-cards">
+              <div class="nav-icon">🎴</div><span class="nav-text">CARDS</span>
+          </div>
+          <div class="nav-item" data-target="screen-crate">
+              <div class="nav-icon">📦</div><span class="nav-text">CRATES</span>
+          </div>
+          <div class="nav-item" data-target="screen-home">
+              <div class="nav-icon">🪐</div><span class="nav-text">HOME</span>
+          </div>
+          <div class="nav-item active" data-target="screen-player"> 
+              <div class="nav-icon">🚀</div><span class="nav-text">PLAYER</span>
+          </div>
+          <div class="nav-item" data-target="screen-tools">
+              <div class="nav-icon">🛠️</div><span class="nav-text">UPGRADES</span>
+          </div>
+      </div>
+
+      <!-- තිර මාරු වන ප්‍රධාන කොටස (Screens Container) -->
+      <div class="screens-container">
+            
+          <!-- 1. CARDS තිරය -->
+          <div id="screen-cards" class="screen-section" style="display: none;">
+              <div class="page-container">
+                  <h2 class="page-title">PILOT CARDS & SKILLS</h2>
+                  <div class="cards-grid">
+                      <div class="card-item locked">
+                          <div class="card-img-box">🎴</div><span>SHIELD BOOST</span><button class="card-btn">LOCKED</button>
+                      </div>
+                      <div class="card-item active-card">
+                          <div class="card-img-box">🔥</div><span>MEGA LASER</span><button class="card-btn active-btn">EQUIPPED</button>
+                      </div>
+                      <div class="card-item">
+                          <div class="card-img-box">⚡</div><span>SPEED SURGE</span><button class="card-btn">UPGRADE</button>
+                      </div>
+                  </div>
+              </div>
+          </div>
+
+          <!-- 2. CRATES තිරය -->
+          <div id="screen-crate" class="screen-section" style="display: none;">
+              <div class="page-container">
+                  <h2 class="page-title">MYSTERY CRATES</h2>
+                  <div class="cards-grid">
+                      <div class="card-item">
+                          <div class="card-img-box">📦</div><span>BRONZE CRATE</span><button class="card-btn">OPEN - 500 C</button>
+                      </div>
+                      <div class="card-item active-card">
+                          <div class="card-img-box">🎁</div><span>GOLD CRATE</span><button class="card-btn active-btn">OPEN - 2,000 C</button>
+                      </div>
+                  </div>
+              </div>
+          </div>
+
+          <!-- 3. HOME / SPACE BASE තිරය -->
+          <div id="screen-home" class="screen-section" style="display: none;">
+              <div class="page-container">
+                  <h2 class="page-title">SPACE STATION BASE</h2>
+                  <div class="cards-grid">
+                      <div class="card-item">
+                          <div class="card-img-box">⚡</div><span>ENERGY GENERATOR</span><button class="card-btn">LEVEL 3</button>
+                      </div>
+                      <div class="card-item">
+                          <div class="card-img-box">🛡️</div><span>SHIELD DOME</span><button class="card-btn">LEVEL 2</button>
+                      </div>
+                  </div>
+              </div>
+          </div>
+
+          <!-- 4. UPGRADES / SETTINGS තිරය -->
+          <div id="screen-tools" class="screen-section" style="display: none;">
+              <div class="page-container">
+                  <h2 class="page-title">SYSTEM SETTINGS</h2>
+                  <div class="cards-grid">
+                      <div class="card-item">
+                          <div class="card-img-box">🔊</div><span>AUDIO EFFECTS</span><button class="card-btn active-btn">ENABLED</button>
+                      </div>
+                      <div class="card-item">
+                          <div class="card-img-box">🎮</div><span>GRAPHICS QUALITY</span><button class="card-btn">ULTRA</button>
+                      </div>
+                  </div>
+              </div>
+          </div>
+
+          <!-- 5. PLAYER තිරය (ප්‍රධාන Hangar තිරය) -->
+          <div id="screen-player" class="screen-section" style="display: block;">
+              
+              <!-- වම් පැත්තේ Upgrades මෙනුව -->
+              <div class="left-upgrades-container">
+                  <!-- 1. Bullet Limit -->
+                  <div class="upgrade-box">
+                      <div id="title-bullet" class="upgrade-title title-blue">BULLET LIMIT - LV 1</div>
+                      <div class="upgrade-bar-bg"><div id="bar-bullet" class="upgrade-bar fill-blue" style="width: 10%"></div></div>
+                      <button id="btn-bullet" class="upgrade-btn"><span class="coin-icon">C</span> <span id="cost-bullet">1,000</span></button>
+                  </div>
+                  <!-- 2. Fire Rate -->
+                  <div class="upgrade-box">
+                      <div id="title-fire" class="upgrade-title title-red">FIRE RATE - LV 1</div>
+                      <div class="upgrade-bar-bg"><div id="bar-fire" class="upgrade-bar fill-red" style="width: 10%"></div></div>
+                      <button id="btn-fire" class="upgrade-btn"><span class="coin-icon">C</span> <span id="cost-fire">2,500</span></button>
+                  </div>
+                  <!-- 3. Armor -->
+                  <div class="upgrade-box">
+                      <div id="title-armor" class="upgrade-title title-green">ARMOR - LV 1</div>
+                      <div class="upgrade-bar-bg"><div id="bar-armor" class="upgrade-bar fill-green" style="width: 10%"></div></div>
+                      <button id="btn-armor" class="upgrade-btn"><span class="coin-icon">C</span> <span id="cost-armor">5,000</span></button>
+                  </div>
+              </div>
+            
+              <!-- මැද පෙන්වන විශාල යානා දර්ශනය -->
+              <div id="centerPreview" class="center-preview-container">
+                  <h2 id="previewShipName">SHIP 1</h2>
+                  <img id="previewShipImg" src="/public/Ship 1.png" alt="Selected Ship">
+              </div>
+
+              <!-- දකුණු පැත්තට ගෙන ගිය Stats කන්ටේනරය -->
+              <div class="right-stats-container">
+                  <div class="ship-stats">
+                      <div class="stat-line">
+                          <span>POWER</span>
+                          <div class="stat-bar"><div class="fill" style="width: 85%"></div></div>
+                      </div>
+                      <div class="stat-line">
+                          <span>SPEED</span>
+                          <div class="stat-bar"><div class="fill fill-speed" style="width: 60%"></div></div>
+                      </div>
+                  </div>
+              </div>
+
+              <!-- යටින් තියෙන යානා තෝරන මෙනුව සහ FIGHT බොත්තම -->
+              <div class="ship-selection-container">
+                  <div class="tabs-container">
+                      <div class="tab active" id="tabShips">SHIPS</div>
+                      <div class="tab" id="tabDrones">DRONE</div>
+                  </div>
+                  
+                  <div id="shipsContainer" class="ships-list">
+                      <div class="ship-card active" data-ship="Ship01.glb"><img src="/public/Ship 1.png" alt="Ship 1" class="ship-img"></div>
+                      <div class="ship-card" data-ship="Ship 2.glb"><img src="/public/Ship 2.png" alt="Ship 2" class="ship-img"></div>
+                      <div class="ship-card" data-ship="Ship 3.glb"><img src="/public/Ship 3.png" alt="Ship 3" class="ship-img"></div>
+                      <div class="ship-card" data-ship="Ship 4.glb"><img src="/public/Ship 4.png" alt="Ship 4" class="ship-img"></div>
+                      <div class="ship-card" data-ship="Ship 5.glb"><img src="/public/Ship 5.png" alt="Ship 5" class="ship-img"></div>
+                  </div>
+
+                  <div id="dronesContainer" class="ships-list" style="display: none;">
+                      <div class="ship-card" data-ship="Drone01.glb"><img src="/public/drone1.png" alt="Drone 1" class="ship-img"></div>
+                      <div class="ship-card" data-ship="Drone02.glb"><img src="/public/drone2.png" alt="Drone 2" class="ship-img"></div>
+                      <div class="ship-card" data-ship="Drone03.glb"><img src="/public/drone3.png" alt="Drone 3" class="ship-img"></div>
+                      <div class="ship-card" data-ship="Drone04.glb"><img src="/public/drone4.png" alt="Drone 4" class="ship-img"></div>
+                      <div class="ship-card" data-ship="Drone05.glb"><img src="/public/drone5.png" alt="Drone 5" class="ship-img"></div>
+                  </div>
+
+                  <button id="fightBtn">FIGHT</button>
+              </div>
+
+          </div> <!-- /PLAYER තිරයේ අවසානය -->
+
+          <!-- 6. CAMPAIGN / LEVEL MAP තිරය (නිවැරදි කරන ලද) -->
+          <div id="screen-campaign" class="screen-section" style="display: none;">
+              <div class="campaign-map-container">
+                  <!-- Video Background (නිවැරදි කළ Path එක සමඟ) -->
+                  <video class="map-bg-video" autoplay loop muted playsinline>
+                      <source src="/map-bg.mp4" type="video/mp4">
+                  </video>
+                  <button id="mapBackBtn" class="play-action-btn" style="position:absolute; top:20px; right:20px; z-index:9999; font-size:0.7rem; padding:6px 12px;">BACK</button>
+
+                  <div class="map-inner">
+                      <!-- වම් පැත්තේ පාවෙන අයිකන් -->
+                      <div class="map-side-icons">
+                          <div class="side-icon-box">
+                              <img src="/public/rewards.png" alt="Rewards">
+                              <span>REWARDS</span>
+                          </div>
+                          <div class="side-icon-box">
+                              <img src="/public/vip.png" alt="VIP Packs">
+                              <span>VIP PACKS</span>
+                              <div class="red-dot"></div>
+                          </div>
+                      </div>
+
+                    <!-- යා කෙරෙන නිල් පාට ඉරි (20 වෙනි ලෙවල් එක දක්වාම හරියටම යාවෙන පරිදි) -->
+                      <svg class="map-path" viewBox="0 0 100 100" preserveAspectRatio="none">
+                          <polyline points="
+                              50,94 75,89 90,85 75,80 50,75 
+                              25,70 10,66 25,61 50,56 75,52 
+                              90,47 75,42 50,38 25,33 10,28 
+                              25,24 50,19 25,14 10,10 85,5
+                          " fill="none" stroke="#0ea5e9" stroke-width="0.3" stroke-dasharray="1.2,1.2" vector-effect="non-scaling-stroke" />
+                      </svg>
+
+                      <!-- ලෙවල් 20 PC තිරය පුරාම විහිදෙන පරිදි -->
+                      <div class="level-node" style="top: 94%; left: 50%;" data-level="1"><div class="node-circle">1</div><div class="node-stars"></div></div>
+                      <div class="level-node" style="top: 89%; left: 75%;" data-level="2"><div class="node-circle">2</div><div class="node-stars"></div></div>
+                      <div class="level-node" style="top: 85%; left: 90%;" data-level="3"><div class="node-circle">3</div><div class="node-stars"></div></div>
+                      <div class="level-node" style="top: 80%; left: 75%;" data-level="4"><div class="node-circle">4</div><div class="node-stars"></div></div>
+                      <div class="level-node boss-node" style="top: 75%; left: 50%;" data-level="5"><div class="node-circle boss">5</div><div class="node-stars"></div></div>
+                      <div class="level-node" style="top: 70%; left: 25%;" data-level="6"><div class="node-circle">6</div><div class="node-stars"></div></div>
+                      <div class="level-node" style="top: 66%; left: 10%;" data-level="7"><div class="node-circle">7</div><div class="node-stars"></div></div>
+                      <div class="level-node" style="top: 61%; left: 25%;" data-level="8"><div class="node-circle">8</div><div class="node-stars"></div></div>
+                      <div class="level-node" style="top: 56%; left: 50%;" data-level="9"><div class="node-circle">9</div><div class="node-stars"></div></div>
+                      <div class="level-node boss-node" style="top: 52%; left: 75%;" data-level="10"><div class="node-circle boss">10</div><div class="node-stars"></div></div>
+                      <div class="level-node" style="top: 47%; left: 90%;" data-level="11"><div class="node-circle">11</div><div class="node-stars"></div></div>
+                      <div class="level-node" style="top: 42%; left: 75%;" data-level="12"><div class="node-circle">12</div><div class="node-stars"></div></div>
+                      <div class="level-node" style="top: 38%; left: 50%;" data-level="13"><div class="node-circle">13</div><div class="node-stars"></div></div>
+                      <div class="level-node" style="top: 33%; left: 25%;" data-level="14"><div class="node-circle">14</div><div class="node-stars"></div></div>
+                      <div class="level-node boss-node" style="top: 28%; left: 10%;" data-level="15"><div class="node-circle boss">15</div><div class="node-stars"></div></div>
+                      <div class="level-node" style="top: 24%; left: 25%;" data-level="16"><div class="node-circle">16</div><div class="node-stars"></div></div>
+                      <div class="level-node" style="top: 19%; left: 50%;" data-level="17"><div class="node-circle">17</div><div class="node-stars"></div></div>
+                      <div class="level-node" style="top: 14%; left: 25%;" data-level="18"><div class="node-circle">18</div><div class="node-stars"></div></div>
+                      <div class="level-node" style="top: 10%; left: 10%;" data-level="19"><div class="node-circle">19</div><div class="node-stars"></div></div>
+                      
+                      <!-- Final Boss Level 20 - හරියටම 85% සහ 5% ස්ථානයේ -->
+                      <div class="level-node boss-node" style="top: 5%; left: 85%;" data-level="20"><div class="node-circle boss" style="border-color:#facc15; box-shadow: 0 0 20px #facc15;">20</div><div class="node-stars"></div></div>
+          </div> <!-- /CAMPAIGN තිරයේ අවසානය -->
+      </div> <!-- /Screens Container එකේ අවසානය -->
+    </div> <!-- /Hangar Menu එකේ අවසානය -->
+
+    <!-- 3. Game Canvas -->
+    <canvas id="gameCanvas"></canvas>
+    <script type="module" src="./src/main.js"></script>
+
+    <!-- === POPUPS AND MODALS === -->
+
+    <!-- Universal Action Popup (දකුණු පැත්තේ අයිකන් එබූ විට පෙන්වන මෙනුව) -->
+    <div id="actionPopup" class="popup-overlay" style="display: none;">
+        <div class="popup-box popup-wide">
+            <div class="popup-header" id="actionPopupTitle">STORE</div>
+            <div class="popup-content">
+                <div id="actionPopupBody" class="popup-text-body">
+                    <!-- අදාළ අන්තර්ගතය මෙහි ජාවාස්ක්‍රිප්ට් මඟින් පෙන්වයි -->
+                </div>
+                <div class="popup-buttons">
+                    <button id="actionPopupClose" class="popup-btn btn-blue">CLOSE</button>
+                    <button id="actionPopupAction" class="popup-btn btn-red" style="display: none;">CLAIM</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Game Notification Toast -->
+    <div id="gameNotification" class="game-notification">
+        <span id="notifText">Notification Message</span>
+    </div>
+
+    <!-- FULL SCREEN SHOP MODAL -->
+    <div id="storeModal" class="store-overlay" style="display: none;">
+        <div class="store-container">
+            <!-- Close Button -->
+            <button id="closeStoreBtn" class="close-store-btn">✖</button>
+
+            <!-- Store Tabs -->
+            <div class="store-tabs">
+                <div class="store-tab active" data-store="coins">COINS</div>
+                <div class="store-tab" data-store="energy">ENERGY</div>
+                <div class="store-tab" data-store="diamonds">DIAMONDS</div>
+            </div>
+
+            <!-- 1. COINS Store -->
+            <div id="store-coins" class="store-content-grid" style="display: grid;">
+                <div class="store-card"><div class="pack-title">PACK 01</div><div class="pack-img">🪙</div><div class="pack-amt">30,000 COINS</div><button class="pack-price">$ 1.99</button></div>
+                <div class="store-card"><div class="pack-title">PACK 02</div><div class="pack-img">💰</div><div class="pack-amt">60,000 COINS</div><button class="pack-price">$ 2.99</button></div>
+                <div class="store-card"><div class="pack-title">PACK 03</div><div class="pack-img">👑</div><div class="pack-amt">100,000 COINS</div><button class="pack-price">$ 3.99</button></div>
+                <div class="store-card"><div class="pack-title">PACK 04</div><div class="pack-img">🏆</div><div class="pack-amt">150,000 COINS</div><button class="pack-price">$ 4.99</button></div>
+                <div class="store-card"><div class="pack-title">PACK 05</div><div class="pack-img">💼</div><div class="pack-amt">200,000 COINS</div><button class="pack-price">$ 5.99</button></div>
+                <div class="store-card"><div class="pack-title">PACK 06</div><div class="pack-img">📦</div><div class="pack-amt">300,000 COINS</div><button class="pack-price">$ 6.99</button></div>
+            </div>
+
+            <!-- 2. ENERGY Store -->
+            <div id="store-energy" class="store-content-grid" style="display: none;">
+                <div class="store-card"><div class="pack-title">PACK 01</div><div class="pack-img">🔋</div><div class="pack-amt">30 ENERGIES</div><button class="pack-price">$ 1.99</button></div>
+                <div class="store-card"><div class="pack-title">PACK 02</div><div class="pack-img">⚡</div><div class="pack-amt">40 ENERGIES</div><button class="pack-price">$ 2.99</button></div>
+                <div class="store-card"><div class="pack-title">PACK 03</div><div class="pack-img">🔋</div><div class="pack-amt">50 ENERGIES</div><button class="pack-price">$ 3.99</button></div>
+                <div class="store-card"><div class="pack-title">PACK 04</div><div class="pack-img">⚡</div><div class="pack-amt">60 ENERGIES</div><button class="pack-price">$ 4.99</button></div>
+                <div class="store-card"><div class="pack-title">PACK 05</div><div class="pack-img">🔋</div><div class="pack-amt">70 ENERGIES</div><button class="pack-price">$ 5.99</button></div>
+                <div class="store-card"><div class="pack-title">PACK 06</div><div class="pack-img">⚡</div><div class="pack-amt">80 ENERGIES</div><button class="pack-price">$ 6.99</button></div>
+            </div>
+
+            <!-- 3. DIAMONDS Store -->
+            <div id="store-diamonds" class="store-content-grid" style="display: none;">
+                <div class="store-card"><div class="pack-title">PACK 01</div><div class="pack-img">💎</div><div class="pack-amt">30 DIAMONDS</div><button class="pack-price">$ 1.99</button></div>
+                <div class="store-card"><div class="pack-title">PACK 02</div><div class="pack-img">💠</div><div class="pack-amt">60 DIAMONDS</div><button class="pack-price">$ 2.99</button></div>
+                <div class="store-card"><div class="pack-title">PACK 03</div><div class="pack-img">💎</div><div class="pack-amt">90 DIAMONDS</div><button class="pack-price">$ 3.99</button></div>
+                <div class="store-card"><div class="pack-title">PACK 04</div><div class="pack-img">💠</div><div class="pack-amt">110 DIAMONDS</div><button class="pack-price">$ 4.99</button></div>
+                <div class="store-card"><div class="pack-title">PACK 05</div><div class="pack-img">💎</div><div class="pack-amt">140 DIAMONDS</div><button class="pack-price">$ 5.99</button></div>
+                <div class="store-card"><div class="pack-title">PACK 06</div><div class="pack-img">💠</div><div class="pack-amt">170 DIAMONDS</div><button class="pack-price">$ 6.99</button></div>
+            </div>
+
+            <!-- Bottom Ad Banner -->
+            <div class="store-ad-banner">
+                <div class="ad-icon">🎬</div>
+                <div class="ad-text">WATCH VIDEO TO GET FREE<br><span id="adRewardText">+1,000 COINS</span></div>
+                <button class="ad-btn" onclick="showNotification('📽️ Loading Advertisement...')">WATCH VIDEO <span class="ad-badge">AD</span></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- LEVEL DIFFICULTY & PLAY POPUP (නැතිවී තිබුණු කොටස) -->
+    <div id="levelPopup" class="store-overlay" style="display: none;">
+        <div class="level-popup-box">
+            <button id="closeLevelBtn" class="close-store-btn">✖</button>
+            <div class="level-header">LEVEL <span id="selectedLevelNum">1</span></div>
+            
+            <div class="level-sub">DIFFICULTY LEVEL</div>
+            <div class="difficulty-grid">
+                <div class="diff-card active-diff">
+                    <div class="diff-icon">🔰</div>
+                    <span>NORMAL</span>
+                </div>
+                <div class="diff-card locked-diff">
+                    <div class="diff-icon">🔒</div>
+                    <span style="color:#f97316;">HARD</span>
+                </div>
+                <div class="diff-card locked-diff">
+                    <div class="diff-icon">🔒</div>
+                    <span style="color:#ef4444;">CRAZY</span>
+                </div>
+            </div>
+
+            <div class="level-sub">NORMAL REWARD</div>
+            <div class="level-rewards">
+                <div class="rew-box"><span class="coin-icon">C</span> 2000</div>
+                <div class="rew-box"><span class="res-icon" style="font-size:0.9rem;">💎</span> 2000</div>
+            </div>
+
+            <button id="playGameBtn" class="play-action-btn">
+                PLAY <span class="energy-cost">5 ⚡</span>
+            </button>
+        </div>
+    </div>
+<!-- Game Play HUD (ගේම් එක ප්ලේ වෙද්දී පෙන්වන තිරය) -->
+    <div id="gamePlayHud" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 99999; pointer-events: none;">
+        <div style="position: absolute; top: 20px; left: 20px; color: white; font-size: 1.2rem; pointer-events: auto; font-family: 'Orbitron', sans-serif;">
+            ❤️ HEALTH: <span id="playerHealth" style="color: #22c55e;">100</span>
+        </div>
+        <div style="position: absolute; top: 20px; right: 20px; pointer-events: auto;">
+            <button id="quitGameBtn" style="background: #ef4444; border: 2px solid #f87171; color: white; padding: 8px 16px; font-weight: bold; cursor: pointer; border-radius: 5px; font-family: 'Orbitron', sans-serif;">QUIT GAME</button>
+        </div>
+    </div>
+  </body>
+</html>

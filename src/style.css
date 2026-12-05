@@ -1,0 +1,1603 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  overflow: hidden;
+  background-color: #000;
+  font-family: 'Orbitron', sans-serif;
+}
+
+#gameCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+  z-index: -1; /* 3D කැන්වස් එක පිටුපසට යවයි */
+}
+
+/* UI මෙනු ඉදිරියට ගැනීම */
+#uiContainer, #hangarMenu {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10; /* මෙනු එක කැන්වස් එකට උඩින් පෙන්වයි */
+}
+
+/* --- 1. Start Menu Styles --- */
+#uiContainer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 30;
+  transition: opacity 0.5s ease-out;
+  overflow: hidden;
+}
+
+#uiContainer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('/space-bg.jpg'); /* පසුබිම් පින්තූරය */
+  background-size: cover;
+  background-position: center;
+  z-index: -1;
+  animation: spaceZoom 20s linear infinite alternate;
+}
+
+@keyframes spaceZoom {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.15); }
+}
+
+.game-title {
+  width: 90%;
+  max-width: 650px;
+  margin-bottom: 60px;
+  filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.8));
+  animation: floatTitle 4s ease-in-out infinite;
+}
+
+@keyframes floatTitle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+#startBtn {
+  font-family: 'Orbitron', sans-serif;
+  padding: 18px 60px;
+  font-size: 1.8rem;
+  color: #ffffff;
+  background: linear-gradient(180deg, #f97316 0%, #9a3412 100%);
+  border: 3px solid #fbd38d;
+  border-radius: 12px;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  box-shadow: 0 0 25px rgba(234, 88, 12, 0.6), inset 0 0 15px rgba(251, 211, 141, 0.5), 0 8px 0px #431407;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
+  transition: all 0.2s ease-in-out;
+}
+
+#startBtn:hover {
+  background: linear-gradient(180deg, #fb923c 0%, #c05621 100%);
+  transform: translateY(-2px);
+}
+
+#startBtn:active {
+  transform: translateY(6px);
+  box-shadow: 0 0 15px rgba(234, 88, 12, 0.6), 0 2px 0px #431407;
+}
+
+#hangarMenu {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 20;
+  transition: opacity 0.5s ease-in-out;
+  display: block; 
+  padding: 20px;
+  overflow: hidden; /* ඇනිමේෂන් එක එළියට පැනීම වළක්වයි */
+}
+
+/* පසුබිම් පින්තූරය වෙනම සකසා ඇනිමේෂන් කිරීම */
+#hangarMenu::before {
+  content: "";
+  position: absolute;
+  top: -5%;
+  left: -5%;
+  width: 110%; /* චලනය වීමට අමතර ඉඩක් ලබා දීම */
+  height: 110%;
+  background: linear-gradient(rgba(2, 6, 23, 0.6), rgba(2, 6, 23, 0.8)), url('/public/space1-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  z-index: -1; /* මෙනුවට යටින් තැබීම */
+  animation: hangarPan 5s ease-in-out infinite alternate;
+}
+
+/* පසුබිම සෙමින් චලනය වන Animation එක */
+@keyframes hangarPan {
+  0% { 
+      transform: scale(1) translate(0, 0); 
+  }
+  100% { 
+      transform: scale(1.05) translate(-20px, -15px); 
+  }
+}
+
+/* දකුණු පැත්තේ අයිකන් ටික තීරු 3ක ග්‍රිඩ් එකක් ලෙස සැකසීම */
+.right-action-grid {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: grid;
+  grid-template-columns: repeat(3, 75px); /* තීරු 3ක් ලෙස සකස් කිරීම */
+  gap: 8px; /* අයිකන් අතර පරතරය */
+  z-index: 999;
+  pointer-events: auto;
+}
+
+.action-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.action-item .icon-box {
+  width: 50px;
+  height: 50px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 2px solid #38bdf8;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.4);
+  transition: transform 0.2s;
+}
+
+.action-item .icon-box:hover {
+  transform: scale(1.05);
+  border-color: #6ee7b7;
+}
+
+.action-icon {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.action-item span {
+  color: #fff;
+  font-size: 0.6rem;
+  font-weight: bold;
+  margin-top: 4px;
+  text-align: center;
+  font-family: 'Orbitron', sans-serif;
+  letter-spacing: 0.5px;
+}
+
+/* වම් පැත්තේ අප්ග්‍රේඩ් මෙනු වල ප්‍රධාන කන්ටේනරය */
+.left-upgrades-container {
+  position: absolute;
+  top: 45%;
+  left: 20px;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 30px; /* කොටු 3 අතර පරතරය */
+  z-index: 20;
+}
+
+/* තනි අප්ග්‍රේඩ් කොටුවක් */
+.left-status-panel {
+  background: rgba(10, 20, 45, 0.85);
+  border: 2px solid #475569;
+  border-radius: 12px;
+  padding: 15px;
+  width: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.8);
+}
+
+/* අලුත් කොටු වල Progress bars වල පාට වෙනස් කිරීම (Fire Rate & Armor) */
+.progress-fill.fill-fire {
+  background: linear-gradient(90deg, #ef4444, #f87171);
+  box-shadow: 0 0 8px #f87171;
+}
+
+.progress-fill.fill-armor {
+  background: linear-gradient(90deg, #10b981, #34d399);
+  box-shadow: 0 0 8px #34d399;
+}
+.panel-header {
+  background: linear-gradient(90deg, #1e3a8a, #3b82f6, #1e3a8a);
+  color: white;
+  font-size: 0.7rem;
+  padding: 5px 15px;
+  border-radius: 15px;
+  margin-top: -28px; 
+  border: 2px solid #93c5fd;
+  letter-spacing: 1px;
+}
+
+.progress-bar-container {
+  width: 100%;
+  margin: 18px 0;
+}
+
+.progress-bar {
+  background: #0f172a;
+  border: 1px solid #334155;
+  height: 12px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  background: linear-gradient(90deg, #2563eb, #60a5fa);
+  width: 60%;
+  height: 100%;
+  box-shadow: 0 0 8px #60a5fa;
+}
+
+.upgrade-btn {
+  background: linear-gradient(180deg, #22c55e, #15803d);
+  border: 2px solid #86efac;
+  border-radius: 20px;
+  color: white;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: bold;
+  padding: 5px 25px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.2s;
+}
+
+.upgrade-btn:hover {
+  transform: scale(1.05);
+}
+
+.coin-icon {
+  background: #eab308;
+  color: #fff;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 0.6rem;
+  border: 1px solid #fef08a;
+}
+
+/* --- Step 3: Ship Selection Panel --- */
+.ship-selection-container {
+  position: absolute;
+  bottom: 50px; /* Fight බොත්තමට ඉඩ ලබා දීමට මඳක් ඉහළට ගෙන ඇත */
+  left: 50%;
+  transform: translateX(-50%); 
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 460px; 
+}
+
+/* SHIPS / DRONE ටැබ් (නිවැරදි කරන ලද කොටස) */
+.tabs-container {
+  display: flex;
+  flex-direction: row; 
+  justify-content: center; 
+  gap: 15px;
+  margin-bottom: 10px;
+  width: 100%;
+}
+
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 10px 0;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid #3b82f6;
+  color: #94a3b8;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+  clip-path: polygon(15px 0, 100% 0, calc(100% - 15px) 100%, 0 100%);
+  transition: all 0.2s;
+}
+
+.tab.active {
+  background: linear-gradient(180deg, #2563eb, #1e40af);
+  color: white;
+  border-color: #60a5fa;
+  box-shadow: 0 0 15px rgba(37, 99, 235, 0.5);
+}
+
+/* යානා ලිස්ට් එක (කොටු ටික) */
+.ships-list {
+  display: flex;
+  gap: 12px;
+  background: rgba(10, 20, 45, 0.85);
+  padding: 15px;
+  border: 2px solid #475569;
+  border-radius: 12px;
+  width: 100%;
+  justify-content: center;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.8);
+}
+
+.ship-card {
+  width: 70px;
+  height: 90px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid #334155;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative; 
+  overflow: hidden; 
+  transition: all 0.2s;
+  flex-shrink: 0; /* කොටු තද වී කුඩා වීම වැළැක්වීමට */
+}
+
+.ship-card:hover {
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.1);
+}
+
+.ship-card.active {
+  border-color: #38bdf8;
+  box-shadow: inset 0 0 15px rgba(56, 189, 248, 0.4), 0 0 10px rgba(56, 189, 248, 0.5);
+  background: rgba(56, 189, 248, 0.2);
+}
+
+/* පින්තූර සැකසුම */
+.ship-img {
+  width: 85%;
+  height: 85%;
+  object-fit: contain; 
+  display: block;
+}
+
+/* යටින්ම තියෙන FIGHT බොත්තම (එක්වරක් පමණක් නිවැරදිව යොදා ඇත) */
+#fightBtn {
+  position: relative; 
+  margin-top: 25px; /* මෙනු එකෙන් මඳක් පහළට කර ඇත */
+  z-index: 10;
+  font-family: 'Orbitron', sans-serif;
+  padding: 15px 80px;
+  font-size: 2rem;
+  color: #fff;
+  background: linear-gradient(180deg, #0284c7 0%, #0369a1 100%);
+  border: 3px solid #7dd3fc;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(14, 165, 233, 0.6);
+  transition: transform 0.2s;
+}
+
+#fightBtn:hover {
+  transform: scale(1.05);
+}
+/* --- Resource / Currency Bar Styles --- */
+.resource-bar-container {
+  position: absolute;
+  bottom: 5px; /* FIGHT බොත්තමට මඳක් උඩින් පිහිටුවීම */
+  right: 10px;   /* දකුණු පැත්තට වෙන්න තැබීම */
+  display: flex;
+  gap: 10px;
+  z-index: 20;
+  background: rgba(10, 20, 45, 0.7);
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid #334155;
+  box-shadow: 0 0 15px rgba(0,0,0,0.6);
+}
+
+.resource-item {
+  display: flex;
+  align-items: center;
+  background: rgba(2, 6, 23, 0.8);
+  border: 1px solid #475569;
+  border-radius: 8px;
+  padding: 2px 4px 2px 2px;
+  gap: 8px;
+  min-width: 100px;
+}
+
+.res-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 0.7rem;
+  color: white;
+  font-weight: bold;
+}
+
+/* සම්පත් 3 සඳහා වර්ණ 3ක් (Energy=Green, Coins=Yellow, Gems=Purple) */
+.resource-item.energy .res-icon { background: linear-gradient(135deg, #4ade80, #16a34a); box-shadow: 0 0 5px #4ade80;}
+.resource-item.coins .res-icon { background: linear-gradient(135deg, #facc15, #ca8a04); box-shadow: 0 0 5px #facc15;}
+.resource-item.gems .res-icon { background: linear-gradient(135deg, #a177cc, #9333ea); box-shadow: 0 0 5px #c084fc;}
+
+.res-value {
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: bold;
+  font-family: 'Orbitron', sans-serif;
+  flex-grow: 1;
+  text-align: right;
+  padding-right: 5px;
+}
+
+/* අලුතින් සම්පත් එකතු කරන '+' බොත්තම */
+.res-add {
+  background: linear-gradient(135deg, #22c55e, #15803d);
+  border: 1px solid #86efac;
+  color: white;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.2s;
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+.res-add:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 8px #22c55e;
+}
+/* --- Top Navigation Bar එක උඩින්ම තැබීම --- */
+.main-nav-bar {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 15px;
+  z-index: 100; /* මෙය අනිවාර්යයෙන්ම වැඩි අගයක් දීමට (උඩින්ම පෙන්වීමට) */
+}
+
+.nav-item {
+  background: rgba(15, 23, 42, 0.85);
+  border: 2px solid #334155;
+  border-radius: 12px;
+  padding: 10px 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  z-index: 101; /* අයිකන් මත ක්ලික් කිරීම පහසු කිරීමට */
+}
+
+.nav-item:hover {
+  border-color: #38bdf8;
+  transform: scale(1.05);
+}
+
+.nav-item.active {
+  border-color: #60a5fa;
+  box-shadow: 0 0 15px rgba(96, 165, 250, 0.6);
+  background: rgba(30, 58, 138, 0.85);
+}
+.nav-icon {
+  width: 35px;
+  height: 35px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.nav-item.active .nav-icon {
+  width: 45px; /* Active එකේ පින්තූරය ලොකුයි */
+  height: 45px;
+}
+
+.nav-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 5px rgba(0,0,0,0.8));
+}
+
+.nav-item span {
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+/* --- Dynamic Navigation Styles --- */
+.nav-item .nav-text {
+  display: none; /* මුලින් අකුරු සඟවා තබයි */
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.nav-item.active .nav-text {
+  display: block; /* Active වුණු අයිකන් එකේ අකුරු පෙන්වයි */
+}
+
+.nav-item .nav-icon {
+  font-size: 26px; /* සාමාන්‍ය අයිකන් එකක ප්‍රමාණය */
+  transition: all 0.2s;
+}
+
+.nav-item.active .nav-icon {
+  font-size: 32px; /* Active වුණු අයිකන් එක ලොකු කරයි */
+}
+
+/* --- Screens Container --- */
+.screen-section {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.coming-soon {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  color: #38bdf8;
+  font-size: 2rem;
+  font-family: 'Orbitron', sans-serif;
+  text-shadow: 0 0 20px rgba(56, 189, 248, 0.8);
+  letter-spacing: 3px;
+  text-align: center;
+}
+/* --- Back Button Styles --- */
+.back-btn {
+  position: absolute;
+  bottom: 25px;
+  left: 25px; /* වම් පැත්තේ යට කෙළවරට වන්නට */
+  width: 55px;
+  height: 45px;
+  background: linear-gradient(180deg, #ef4444, #991b1b);
+  border: 2px solid #fca5a5;
+  border-radius: 8px;
+  color: white;
+  font-size: 1.5rem;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.6);
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.2s;
+}
+
+.back-btn:hover {
+  transform: scale(1.1);
+}
+
+/* --- Exit Popup Styles --- */
+.popup-overlay {
+  position: fixed;
+  top: 0; left: 0; 
+  width: 100vw; height: 100vh;
+  background: rgba(0, 0, 0, 0.85); /* කළු පාට අඳුරු පසුබිම */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+
+.popup-box {
+  background: radial-gradient(circle at center, #1e3a8a, #0f172a);
+  border: 3px solid #60a5fa;
+  border-radius: 12px;
+  width: 400px;
+  text-align: center;
+  box-shadow: 0 0 30px rgba(59, 130, 246, 0.5);
+  overflow: hidden;
+}
+
+.popup-header {
+  background: linear-gradient(90deg, #1e40af, #3b82f6, #1e40af);
+  color: white;
+  padding: 10px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  border-bottom: 2px solid #93c5fd;
+  letter-spacing: 2px;
+}
+
+.popup-content {
+  padding: 30px 20px;
+}
+
+.popup-content p {
+  color: white;
+  font-size: 1.2rem;
+  margin-bottom: 30px;
+  font-weight: bold;
+}
+
+.popup-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.popup-btn {
+  padding: 10px 40px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s;
+  font-family: 'Orbitron', sans-serif;
+}
+
+.popup-btn:hover { transform: scale(1.05); }
+
+.btn-blue {
+  background: linear-gradient(180deg, #3b82f6, #1d4ed8);
+  border: 2px solid #93c5fd;
+  box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+}
+
+.btn-red {
+  background: linear-gradient(180deg, #ef4444, #b91c1c);
+  border: 2px solid #fca5a5;
+  box-shadow: 0 0 15px rgba(239, 68, 68, 0.5);
+}
+/* --- Center Ship Preview Styles --- */
+/* මැද යානාව තව ටිකක් උඩට ගැනීම සඳහා top අගය අඩු කිරීම */
+.center-preview-container {
+  position: absolute;
+  top: 32%; /* කලින් තිබුණු 42% හෝ 38% වෙනුවට 32% දාන්න */
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 15;
+  width: 350px;
+}
+
+/* දකුණු පැත්තේ කන්ටේනරය සහ බාර් දික් කිරීම */
+.right-stats-container {
+  position: absolute;
+  top: 52%;
+  right: 20px; 
+  transform: translateY(-50%);
+  width: 260px; /* මුළු කොටුවම තවත් ටිකක් දිගට (wide) කිරීම */
+  z-index: 20;
+}
+
+.ship-stats {
+  width: 100%;
+  background: rgba(10, 20, 45, 0.85); 
+  padding: 18px 20px;
+  border-radius: 12px;
+  border: 2px solid #475569;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.8);
+}
+
+/* නම සහ බාර් එක එකම පේළියට (Horizontal) තැබීම */
+.ship-stats .stat-line {
+  display: flex;
+  flex-direction: row; /* එකම පේළියට සැකසීම */
+  align-items: center;
+  justify-content: space-between; /* නම වම් කෙළවරටත් බාර් එක දකුණු කෙළවරටත් කිරීම */
+  margin-bottom: 15px;
+  color: #cbd5e1;
+  font-size: 0.8rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+  width: 100%;
+}
+
+/* බාර් එක දිගටම පෙන්වීම සඳහා */
+.ship-stats .stat-bar {
+  width: 62%; /* බාර් එකේ දිග පාලනය කිරීම */
+  height: 10px;
+  background: #0f172a;
+  border-radius: 5px;
+  overflow: hidden;
+  border: 1px solid #334155;
+  margin-top: 0; 
+}
+
+/* යට මෙනුව (Bottom) */
+.ship-selection-container {
+  position: absolute;
+  bottom: 40px; /* යටින් ඉඩ තබා ගැනීම */
+  left: 50%;
+  transform: translateX(-50%); 
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 460px; 
+  z-index: 20;
+}
+#previewShipName {
+  color: #38bdf8;
+  font-size: 2rem;
+  letter-spacing: 5px;
+  margin-top: 50px;   /* උඩ තියෙන මෙනු එකෙන් ඈත් කිරීමට මෙය එකතු කරන්න */
+  margin-bottom: 15px; /* නම සහ යානාව අතර පරතරය */
+  text-shadow: 0 0 15px rgba(56, 189, 248, 0.8);
+  text-transform: uppercase;
+}
+
+#previewShipImg {
+  width: 250px; /* පින්තූරයේ ප්‍රමාණය මෙතනින් පාලනය වේ */
+  height: 250px;
+  object-fit: contain;
+  filter: drop-shadow(0 20px 25px rgba(0,0,0,0.9));
+  animation: floatShip 4s ease-in-out infinite; 
+  transition: opacity 0.3s ease;
+}
+
+/* යානාව පාවෙන ඇනිමේෂන් එක */
+@keyframes floatShip {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+/* යානාවේ Stats පෙන්වන කොටස */
+.ship-stats {
+  width: 100%;
+  margin-top: 10px;
+  background: rgba(10, 20, 45, 0.6);
+  padding: 15px;
+  border-radius: 10px;
+  border: 1px solid #334155;
+}
+
+.ship-stats .stat-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  color: #cbd5e1;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+.ship-stats .stat-bar {
+  width: 65%;
+  height: 8px;
+  background: #0f172a;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid #334155;
+}
+
+.ship-stats .fill {
+  height: 100%;
+  background: linear-gradient(90deg, #f59e0b, #fbbf24);
+  box-shadow: 0 0 10px #f59e0b;
+}
+
+.ship-stats .fill-speed {
+  background: linear-gradient(90deg, #10b981, #34d399);
+  box-shadow: 0 0 10px #10b981;
+}
+/* --- අලුත් පිටු වල පොදු ස්ට්‍රයිල්ස් (Pages Styles) --- */
+.page-container {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 700px;
+  text-align: center;
+  z-index: 20;
+}
+
+.page-title {
+  color: #38bdf8;
+  font-size: 1.8rem;
+  letter-spacing: 4px;
+  margin-bottom: 25px;
+  text-shadow: 0 0 15px rgba(56, 189, 248, 0.8);
+  font-family: 'Orbitron', sans-serif;
+}
+
+/* Cards Grid Layout */
+.cards-grid {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.card-item {
+  background: rgba(15, 23, 42, 0.9);
+  border: 2px solid #334155;
+  border-radius: 12px;
+  padding: 20px;
+  width: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 0 15px rgba(0,0,0,0.6);
+  transition: transform 0.2s;
+}
+
+.card-item:hover {
+  transform: translateY(-5px);
+  border-color: #38bdf8;
+}
+
+.card-img-box {
+  font-size: 40px;
+  margin-bottom: 15px;
+}
+
+.card-item span {
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: bold;
+  margin-bottom: 15px;
+  font-family: 'Orbitron', sans-serif;
+}
+
+.card-btn {
+  background: linear-gradient(180deg, #3b82f6, #1d4ed8);
+  border: 1px solid #93c5fd;
+  color: white;
+  padding: 8px 15px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  cursor: pointer;
+  font-family: 'Orbitron', sans-serif;
+}
+
+.card-btn.active-btn {
+  background: linear-gradient(180deg, #10b981, #047857);
+  border-color: #6ee7b7;
+}
+
+.card-item.locked {
+  opacity: 0.6;
+}
+/* Popup Styling */
+.popup-wide {
+  width: 380px !important;
+  text-align: center;
+}
+
+.popup-text-body {
+  color: #cbd5e1;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  font-family: 'Orbitron', sans-serif;
+}
+/* මැද කන්ටේනරය (යානාව සහ Stats එකට) */
+.center-preview-container {
+  position: absolute;
+  top: 36%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 15;
+  width: 260px;
+}
+
+#previewShipName {
+  color: #38bdf8;
+  font-size: 1.6rem;
+  letter-spacing: 4px;
+  margin-bottom: 5px;
+  text-shadow: 0 0 10px rgba(56, 189, 248, 0.8);
+  text-transform: uppercase;
+}
+
+#previewShipImg {
+  width: 200px;
+  height: 200px;
+  object-fit: contain;
+  filter: drop-shadow(0 15px 20px rgba(0,0,0,0.9));
+}
+
+/* මැදට පැමිණි Stats කොටුවේ හැඩය */
+.ship-stats {
+  width: 100%;
+  background: rgba(10, 20, 45, 0.9); 
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #475569;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.8);
+  margin-top: 10px;
+}
+
+.ship-stats .stat-line {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  color: #cbd5e1;
+  font-size: 0.75rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.ship-stats .stat-bar {
+  width: 65%;
+  height: 8px;
+  background: #0f172a;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid #334155;
+}
+/* වම් පැත්තේ Stats කන්ටේනරය සැකසීම */
+.left-stats-container {
+  position: absolute;
+  top: 38%;
+  left: 20px;
+  width: 220px;
+  z-index: 20;
+}
+
+.ship-stats {
+  width: 100%;
+  background: rgba(10, 20, 45, 0.9); 
+  padding: 12px 15px;
+  border-radius: 10px;
+  border: 1px solid #475569;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.8);
+}
+
+.ship-stats .stat-line {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  color: #cbd5e1;
+  font-size: 0.75rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.ship-stats .stat-bar {
+  width: 60%;
+  height: 8px;
+  background: #0f172a;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid #334155;
+}
+
+/* මැද යානාව සඳහා කන්ටේනරය */
+.center-preview-container {
+  position: absolute;
+  top: 36%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 15;
+}
+/* වම් පැත්තේ Upgrades කන්ටේනරය */
+.left-upgrades-container {
+    position: absolute;
+    top: 45%;
+    left: 20px;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 20;
+    width: 240px;
+}
+
+/* එක Upgrade කොටුවක හැඩය */
+.upgrade-box {
+    background: rgba(10, 20, 45, 0.75);
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 12px 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+}
+
+/* මාතෘකා වල හැඩය (Title) */
+.upgrade-title {
+    color: white;
+    font-size: 0.75rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    padding: 4px 15px;
+    border-radius: 20px;
+    border: 1px solid white;
+    margin-bottom: 10px;
+}
+.title-blue { border-color: #3b82f6; box-shadow: 0 0 10px rgba(59, 130, 246, 0.4); }
+.title-red { border-color: #ef4444; box-shadow: 0 0 10px rgba(239, 68, 68, 0.4); }
+.title-green { border-color: #10b981; box-shadow: 0 0 10px rgba(16, 185, 129, 0.4); }
+
+/* Progress Bar එක */
+.upgrade-bar-bg {
+    width: 100%;
+    height: 8px;
+    background: rgba(0, 0, 0, 0.6);
+    border-radius: 4px;
+    border: 1px solid #475569;
+    margin-bottom: 12px;
+    overflow: hidden;
+}
+.upgrade-bar { height: 100%; border-radius: 4px; }
+.fill-blue { background: #3b82f6; }
+.fill-red { background: #ef4444; }
+.fill-green { background: #10b981; }
+
+/* කොළ පාට Coin බොත්තම */
+.upgrade-btn {
+    background: linear-gradient(180deg, #22c55e, #166534);
+    border: 2px solid #4ade80;
+    border-radius: 25px;
+    color: white;
+    font-weight: bold;
+    padding: 6px 18px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 10px rgba(34, 197, 94, 0.3);
+    transition: transform 0.2s;
+    font-family: 'Orbitron', sans-serif;
+}
+.upgrade-btn:hover {
+    transform: scale(1.05);
+}
+
+/* කහ පාට 'C' කාසි අයිකනය */
+.coin-icon {
+    background: #eab308;
+    color: #fff;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    border: 1px solid #fef08a;
+}
+/* දකුණු පැත්තේ Stats කන්ටේනරය නිවැරදි තැනට සැකසීම */
+.right-stats-container {
+    position: absolute;
+    top: 60%; /* උඩ අයිකන් වලට නොවැදී මැද හරියට වන්නට තැබීම */
+    right: 20px; /* දකුණු කෙළවරට තැබීම */
+    transform: translateY(-50%);
+    width: 240px;
+    z-index: 20;
+}
+/* --- Daily Reward 7-Day Calendar --- */
+.daily-reward-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.reward-day {
+    background: rgba(15, 23, 42, 0.9);
+    border: 2px solid #334155;
+    border-radius: 8px;
+    padding: 10px 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s;
+}
+
+.day-label {
+    font-size: 0.65rem;
+    color: #94a3b8;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.reward-icon {
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+}
+
+.reward-amt {
+    font-size: 0.65rem;
+    color: #fff;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* 7 වෙනි දවසේ ලොකු තෑග්ග */
+.reward-day.day-7 {
+    grid-column: span 2;
+    background: linear-gradient(135deg, rgba(234, 179, 8, 0.2), rgba(220, 38, 38, 0.2));
+    border-color: #f59e0b;
+}
+
+/* අද දවස (Active) එකට Glow Effect එක */
+.reward-day.active {
+    border-color: #38bdf8;
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.5);
+    transform: scale(1.05);
+    z-index: 2;
+    animation: pulse-glow 1.5s infinite;
+}
+
+@keyframes pulse-glow {
+    0% { box-shadow: 0 0 5px rgba(56, 189, 248, 0.4); }
+    50% { box-shadow: 0 0 20px rgba(56, 189, 248, 0.9); }
+    100% { box-shadow: 0 0 5px rgba(56, 189, 248, 0.4); }
+}
+
+/* දැනටමත් ගත් දවස් (Claimed) */
+.reward-day.claimed {
+    border-color: #22c55e;
+    opacity: 0.7;
+}
+
+/* ඉදිරි දවස් (Locked) */
+.reward-day.locked {
+    opacity: 0.5;
+    filter: grayscale(80%);
+}
+
+.claim-check, .lock-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 2rem;
+    z-index: 10;
+    background: rgba(0,0,0,0.6);
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* අළු පාට Disabled බොත්තම */
+.btn-gray {
+    background: linear-gradient(180deg, #475569, #1e293b) !important;
+    border-color: #64748b !important;
+    color: #94a3b8 !important;
+    cursor: not-allowed !important;
+}
+/* Custom Game Notification Toast Styling */
+.game-notification {
+    position: fixed;
+    top: 25px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-100px);
+    background: rgba(10, 20, 45, 0.95);
+    border: 2px solid #38bdf8;
+    color: #fff;
+    padding: 12px 25px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.6);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    z-index: 99999;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s ease;
+    opacity: 0;
+    pointer-events: none;
+    text-align: center;
+}
+
+.game-notification.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+}
+/* --- STORE MODAL STYLES --- */
+.store-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 10000;
+    justify-content: center; align-items: center;
+    backdrop-filter: blur(5px);
+}
+
+.store-container {
+    width: 700px; max-width: 95%;
+    background: linear-gradient(180deg, #021a3a, #010a17);
+    border: 2px solid #0284c7;
+    border-radius: 12px; padding: 20px;
+    position: relative; display: flex; flex-direction: column; gap: 15px;
+    box-shadow: 0 0 30px rgba(2, 132, 199, 0.5);
+    font-family: 'Orbitron', sans-serif;
+}
+
+.close-store-btn {
+    position: absolute; top: -15px; right: -15px;
+    width: 35px; height: 35px;
+    background: #e11d48; color: white;
+    border: 2px solid white; border-radius: 50%;
+    font-size: 1rem; cursor: pointer; font-weight: bold;
+    box-shadow: 0 0 10px rgba(225, 29, 72, 0.8);
+    transition: transform 0.2s;
+}
+.close-store-btn:hover { transform: scale(1.1); }
+
+/* Tabs */
+.store-tabs { display: flex; border: 2px solid #0284c7; border-radius: 8px; overflow: hidden; }
+.store-tab {
+    flex: 1; text-align: center; padding: 12px;
+    background: #002244; color: #94a3b8;
+    font-weight: bold; cursor: pointer;
+    border-right: 2px solid #0284c7;
+    font-size: 1rem; letter-spacing: 1px;
+    transition: 0.3s;
+}
+.store-tab:last-child { border-right: none; }
+.store-tab.active { background: #0ea5e9; color: #fff; box-shadow: inset 0 0 15px rgba(255,255,255,0.4); }
+
+/* Grid & Cards */
+.store-content-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+.store-card {
+    background: linear-gradient(180deg, #023e8a, #001233);
+    border: 2px solid #0284c7; border-radius: 8px;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 0 0 12px 0; overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s;
+}
+.store-card:hover { transform: translateY(-5px); border-color: #38bdf8; }
+
+.pack-title {
+    background: #0284c7; width: 100%; text-align: center;
+    padding: 6px 0; font-size: 0.75rem; color: #fff; font-weight: bold; margin-bottom: 15px;
+}
+.pack-img { font-size: 3rem; margin-bottom: 10px; filter: drop-shadow(0 5px 5px rgba(0,0,0,0.6)); }
+.pack-amt { font-size: 0.8rem; color: #e0e7ff; margin-bottom: 12px; font-weight: bold; letter-spacing: 1px; }
+
+.pack-price {
+    background: #0f172a; border: 1px solid #38bdf8; color: #fff;
+    border-radius: 20px; padding: 6px 20px; font-weight: bold;
+    cursor: pointer; transition: 0.3s; font-family: 'Orbitron', sans-serif;
+}
+.pack-price:hover { background: #38bdf8; color: #000; box-shadow: 0 0 10px #38bdf8; }
+
+/* Ad Banner */
+.store-ad-banner {
+    display: flex; align-items: center; justify-content: space-between;
+    background: linear-gradient(90deg, #001233, #023e8a);
+    border: 2px solid #0284c7; border-radius: 8px; padding: 15px; margin-top: 5px;
+}
+.ad-icon { font-size: 2.5rem; }
+.ad-text { flex: 1; margin: 0 20px; font-size: 0.85rem; color: #fff; font-weight: bold; letter-spacing: 1px; }
+.ad-text span { color: #facc15; font-size: 1rem; }
+.ad-btn {
+    background: #3b82f6; border: 1px solid #60a5fa; color: white;
+    padding: 10px 20px; border-radius: 5px; font-weight: bold;
+    display: flex; align-items: center; gap: 8px; cursor: pointer;
+    font-family: 'Orbitron', sans-serif;
+}
+.ad-btn:hover { background: #2563eb; }
+.ad-badge { background: #ef4444; font-size: 0.6rem; padding: 2px 5px; border-radius: 3px; }
+/* --- CAMPAIGN LEVEL MAP (Mobile-View Style Centered Fix) --- */
+.campaign-map-container {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: radial-gradient(circle at center, #050b14 0%, #000000 100%);
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+/* --- Video Background (Watermark Effect) --- */
+.map-bg-video {
+    position: absolute;
+    top: 0; 
+    left: 0;
+    width: 100%; 
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+    opacity: 0.15; /* ළාවට පෙනෙන Watermark පෙනුමක් ලබා දීම */
+    pointer-events: none; 
+}
+/* Container එකේ පරණ Background එක ඉවත් করে කලු පැහැ කිරීම */
+.campaign-map-container {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background-color: #020617; /* වීඩියෝ එක ලෝඩ් වනතුරු කලු/තද නිල් පැහැයක් පෙන්වීම */
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* ලෙවල් සහ ඉරි වීඩියෝ එකට උඩින් පෙන්වීමට z-index වැඩි කිරීම */
+.map-inner {
+    position: relative;
+    width: 95%; 
+    max-width: 1400px; 
+    height: 100%;
+    max-height: 900px;
+    margin: auto;
+    z-index: 5; /* වීඩියෝ එකට වඩා උඩින් */
+}
+
+/* මෙතනයි වෙනස: මැප් එකේ පළල ෆෝන් එකක ප්‍රමාණයට (450px) සීමා කරලා මැදට ගත්තා */
+/* PC එකේ තිරය පුරාම මැප් එක විහිදීම */
+.map-inner {
+    position: relative;
+    width: 95%; /* තිරයේ පළලින් 95% ක් ගනී */
+    max-width: 1400px; /* PC මොනිටරයට සරිලන සේ විශාල කර ඇත */
+    height: 100%;
+    max-height: 900px;
+    margin: auto;
+}
+
+.map-path { 
+    position: absolute; 
+    top: 0; left: 0; 
+    width: 100%; height: 100%; 
+    z-index: 1; 
+}
+/* වම් පැත්තේ පාවෙන අයිකන් තිරයේ අයිනටම ගැනීම */
+.map-side-icons {
+    position: fixed; /* තිරයට සාපේක්ෂව පිහිටුවීම (කොටුවෙන් පිටතට ගැනීම) */
+    top: 50px; /* ඉහළ සිට පරතරය */
+    left: 20px; /* වම් අයිනටම ගැනීම */
+    display: flex; 
+    flex-direction: column; 
+    gap: 20px; 
+    z-index: 150;
+}
+.side-icon-box { display: flex; flex-direction: column; align-items: center; cursor: pointer; transition: 0.2s; }
+.side-icon-box:hover { transform: scale(1.1); }
+.side-icon-box img { width: 40px; height: 40px; filter: drop-shadow(0 4px 5px rgba(0,0,0,0.8)); }
+.side-icon-box span { color: white; font-size: 0.55rem; font-weight: bold; margin-top: 3px; }
+
+/* Metallic Node Circles */
+.level-node {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    z-index: 5; cursor: pointer;
+}
+
+/* PC එකට ගැළපෙන සේ රවුම් විශාල කිරීම */
+.node-circle {
+    width: 55px; height: 55px; border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #94a3b8, #334155, #0f172a);
+    border: 3px solid #cbd5e1;
+    color: white; font-weight: bold; font-size: 1.2rem;
+    display: flex; justify-content: center; align-items: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.8), inset 0 -3px 5px rgba(0,0,0,0.5);
+    transition: 0.3s;
+}
+
+.node-circle.boss { 
+    width: 75px; height: 75px; 
+    font-size: 1.8rem; 
+    border-color: #ef4444; 
+}
+
+/* සමත් වූ ලෙවල් (Cleared) */
+.node-circle.cleared { border-color: #22c55e; box-shadow: 0 0 15px rgba(34, 197, 94, 0.6); }
+
+/* දැනට සෙල්ලම් කරන ලෙවල් එක (Active) */
+.node-circle.active-level { 
+    border-color: #38bdf8; 
+    transform: scale(1.15); 
+    animation: pulse-blue 1.5s infinite; 
+}
+@keyframes pulse-blue { 
+    0% { box-shadow: 0 0 10px #38bdf8; } 
+    50% { box-shadow: 0 0 25px #38bdf8; } 
+    100% { box-shadow: 0 0 10px #38bdf8; } 
+}
+
+/* අගුළු දැමූ ලෙවල් (Locked) */
+.node-circle.locked { filter: grayscale(100%) brightness(50%); cursor: not-allowed; border-color: #475569; }
+.node-circle:hover:not(.locked) { transform: scale(1.1); filter: brightness(1.2); }
+/* --- LEVEL DIFFICULTY POPUP --- */
+.level-popup-box {
+    width: 400px; max-width: 90%;
+    background: linear-gradient(180deg, #001233, #000a1f);
+    border: 2px solid #0284c7; border-radius: 15px;
+    padding: 20px; display: flex; flex-direction: column; align-items: center;
+    position: relative; box-shadow: 0 0 30px rgba(2, 132, 199, 0.6);
+    font-family: 'Orbitron', sans-serif;
+}
+
+.level-header {
+    background: #023e8a; width: 100%; text-align: center;
+    padding: 10px; font-size: 1.2rem; font-weight: bold; color: #fff;
+    border-radius: 8px; margin-bottom: 20px; border: 1px solid #38bdf8;
+}
+
+.level-sub { color: #38bdf8; font-size: 0.8rem; margin-bottom: 10px; font-weight: bold; letter-spacing: 1px; }
+
+.difficulty-grid { display: flex; gap: 10px; margin-bottom: 25px; width: 100%; justify-content: space-between; }
+.diff-card {
+    flex: 1; display: flex; flex-direction: column; align-items: center;
+    padding: 15px 5px; border-radius: 8px; font-weight: bold; font-size: 0.85rem;
+}
+.active-diff { background: #0c4a6e; border: 2px solid #38bdf8; color: #fff; box-shadow: inset 0 0 15px rgba(56, 189, 248, 0.4); }
+.locked-diff { background: #1e293b; border: 2px solid #334155; opacity: 0.7; }
+.diff-icon { font-size: 1.8rem; margin-bottom: 5px; }
+
+.level-rewards { display: flex; gap: 15px; margin-bottom: 25px; }
+.rew-box { background: #0f172a; border: 1px solid #38bdf8; padding: 8px 20px; border-radius: 8px; color: white; font-weight: bold; display: flex; align-items: center; gap: 8px; }
+
+.play-action-btn {
+    background: linear-gradient(180deg, #0ea5e9, #0284c7);
+    border: 2px solid #7dd3fc; color: white; font-size: 1.2rem;
+    padding: 10px 40px; border-radius: 30px; font-weight: bold; cursor: pointer;
+    display: flex; align-items: center; gap: 10px; font-family: 'Orbitron', sans-serif;
+    transition: 0.2s; box-shadow: 0 0 15px rgba(14, 165, 233, 0.5);
+}
+.play-action-btn:hover { transform: scale(1.05); background: linear-gradient(180deg, #38bdf8, #0ea5e9); }
+.energy-cost { background: #16a34a; padding: 2px 8px; border-radius: 12px; font-size: 0.9rem; }
+/* =========================================
+   🚀 MAP ANIMATIONS (ලෙවල් සඳහා ඇනිමේෂන්)
+========================================= */
+
+/* 1. නිල් පාට ඉරි දිගේ ශක්තිය ගමන් කිරීම (Energy Flow) */
+.map-path polyline {
+    animation: flowDash 15s linear infinite;
+}
+@keyframes flowDash {
+    to { stroke-dashoffset: -100; }
+}
+
+/* 2. ලෙවල් කොටස් උඩ පහළ පාවීම (Floating Effect) */
+.level-node {
+    animation: floatNode 3s ease-in-out infinite;
+}
+/* ඉරට්ටේ සහ ඔත්තේ ලෙවල් වෙනස් වෙලාවල් වල පාවීමට */
+.level-node:nth-child(even) { animation-delay: 1.5s; }
+.level-node:nth-child(3n) { animation-delay: 0.7s; }
+
+@keyframes floatNode {
+    0%, 100% { margin-top: 0px; }
+    50% { margin-top: -10px; } /* පික්සල් 10ක් උඩට යයි */
+}
+
+/* 3. Active ලෙවල් එකට Radar Ping (තරංග) ඇනිමේෂන් එක */
+.node-circle.active-level { 
+    border-color: #38bdf8; 
+    transform: scale(1.15); 
+    position: relative;
+    /* pulse-blue ඇනිමේෂන් එක කලින් තිබුණා නම් ඒක මෙතනින් ඉවත් කළ හැක */
+}
+.node-circle.active-level::after {
+    content: '';
+    position: absolute;
+    top: -5px; left: -5px; right: -5px; bottom: -5px;
+    border-radius: 50%;
+    border: 2px solid #38bdf8;
+    animation: radarPing 1.5s ease-out infinite;
+    z-index: -1;
+}
+@keyframes radarPing {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(1.6); opacity: 0; }
+}
+
+/* 4. Boss ලෙවල් වල භයානක රතු පාට Glow වීම (5, 10, 15) */
+.node-circle.boss {
+    animation: bossPulse 2s infinite alternate;
+}
+@keyframes bossPulse {
+    0% { box-shadow: 0 0 10px #ef4444, inset 0 0 5px #ef4444; border-color: #ef4444; }
+    100% { box-shadow: 0 0 25px #ef4444, inset 0 0 15px #ef4444; border-color: #f87171; }
+}
+
+/* 5. 20 වෙනි Final Boss ලෙවල් එකට Golden Glow එකක් */
+.level-node[data-level="20"] .node-circle.boss {
+    animation: finalBossPulse 2s infinite alternate !important;
+}
+@keyframes finalBossPulse {
+    0% { box-shadow: 0 0 15px #facc15, inset 0 0 5px #facc15; border-color: #facc15; }
+    100% { box-shadow: 0 0 40px #facc15, inset 0 0 20px #facc15; border-color: #fef08a; }
+}
+/* =========================================
+   🚀 BOSS LEVEL GLOW FIX (අළු පාට වීම වැළැක්වීම)
+========================================= */
+
+/* Boss ලෙවල් අගුළු වැටී (Locked) තිබුණත් අළු පාට නොවී රතු/රන් පාට පෙන්වීමට */
+.node-circle.boss.locked {
+    filter: grayscale(0%) brightness(80%) !important;
+}
+
+/* 5, 10, 15 ලෙවල් සඳහා රතු පාට Glow වීම (අනෙකුත් වර්ණ යටපත් කිරීම) */
+.node-circle.boss {
+    animation: bossPulse 1.5s infinite alternate !important;
+    background: radial-gradient(circle at 30% 30%, #7f1d1d, #450a0a, #000000) !important;
+}
+
+/* 20 වෙනි ලෙවල් එක සඳහා රන් පාට Golden Glow එක */
+.level-node[data-level="20"] .node-circle.boss {
+    animation: finalBossPulse 1.5s infinite alternate !important;
+    background: radial-gradient(circle at 30% 30%, #a16207, #422006, #000000) !important;
+}
+
+/* රතු පාට ඇනිමේෂන් රාමුව */
+@keyframes bossPulse {
+    0% { box-shadow: 0 0 10px #ef4444, inset 0 0 5px #ef4444; border-color: #ef4444 !important; }
+    100% { box-shadow: 0 0 35px #ef4444, inset 0 0 20px #ef4444; border-color: #f87171 !important; }
+}
+
+/* රන් පාට ඇනිමේෂන් රාමුව */
+@keyframes finalBossPulse {
+    0% { box-shadow: 0 0 15px #facc15, inset 0 0 5px #facc15; border-color: #facc15 !important; }
+    100% { box-shadow: 0 0 50px #facc15, inset 0 0 25px #facc15; border-color: #fef08a !important; }
+}
+/* --- RESOURCE BAR එක හැමවිටම තිරයේ උඩින් පෙන්වීම --- */
+.resource-bar-container {
+    position: fixed !important;
+    z-index: 10000 !important; /* මැප් එකටත් වඩා උඩින් පෙන්වීමට */
+    pointer-events: auto;
+}
+/* ගේම් එක ප්ලේ වන අවස්ථාවේ Canvas එක සම්පූර්ණයෙන්ම උඩට ගෙන ඒම */
+canvas.game-active {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    z-index: 9998 !important;
+    pointer-events: auto;
+}
