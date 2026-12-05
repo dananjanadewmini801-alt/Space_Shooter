@@ -19,17 +19,15 @@ body {
   width: 100vw;
   height: 100vh;
   display: block;
-  z-index: -1; /* 3D කැන්වස් එක පිටුපසට යවයි */
-}
+  z-index: -1; 
 
-/* UI මෙනු ඉදිරියට ගැනීම */
 #uiContainer, #hangarMenu {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  z-index: 10; /* මෙනු එක කැන්වස් එකට උඩින් පෙන්වයි */
+  z-index: 10; 
 }
 
 /* --- 1. Start Menu Styles --- */
@@ -55,7 +53,7 @@ body {
   left: 0;
   width: 100%;
   height: 100%;
-  background-image: url('/space-bg.jpg'); /* පසුබිම් පින්තූරය */
+  background-image: url('/space-bg.jpg'); 
   background-size: cover;
   background-position: center;
   z-index: -1;
@@ -116,25 +114,23 @@ body {
   transition: opacity 0.5s ease-in-out;
   display: block; 
   padding: 20px;
-  overflow: hidden; /* ඇනිමේෂන් එක එළියට පැනීම වළක්වයි */
+  overflow: hidden; 
 }
 
-/* පසුබිම් පින්තූරය වෙනම සකසා ඇනිමේෂන් කිරීම */
 #hangarMenu::before {
   content: "";
   position: absolute;
   top: -5%;
   left: -5%;
-  width: 110%; /* චලනය වීමට අමතර ඉඩක් ලබා දීම */
+  width: 110%; 
   height: 110%;
   background: linear-gradient(rgba(2, 6, 23, 0.6), rgba(2, 6, 23, 0.8)), url('/public/space1-bg.jpg');
   background-size: cover;
   background-position: center;
-  z-index: -1; /* මෙනුවට යටින් තැබීම */
+  z-index: -1; 
   animation: hangarPan 5s ease-in-out infinite alternate;
 }
 
-/* පසුබිම සෙමින් චලනය වන Animation එක */
 @keyframes hangarPan {
   0% { 
       transform: scale(1) translate(0, 0); 
@@ -143,15 +139,13 @@ body {
       transform: scale(1.05) translate(-20px, -15px); 
   }
 }
-
-/* දකුණු පැත්තේ අයිකන් ටික තීරු 3ක ග්‍රිඩ් එකක් ලෙස සැකසීම */
 .right-action-grid {
   position: absolute;
   top: 20px;
   right: 20px;
   display: grid;
-  grid-template-columns: repeat(3, 75px); /* තීරු 3ක් ලෙස සකස් කිරීම */
-  gap: 8px; /* අයිකන් අතර පරතරය */
+  grid-template-columns: repeat(3, 75px); 
+  gap: 8px; 
   z-index: 999;
   pointer-events: auto;
 }
@@ -198,7 +192,7 @@ body {
   letter-spacing: 0.5px;
 }
 
-/* වම් පැත්තේ අප්ග්‍රේඩ් මෙනු වල ප්‍රධාන කන්ටේනරය */
+
 .left-upgrades-container {
   position: absolute;
   top: 45%;
@@ -206,11 +200,11 @@ body {
   transform: translateY(-50%);
   display: flex;
   flex-direction: column;
-  gap: 30px; /* කොටු 3 අතර පරතරය */
+  gap: 30px; 
   z-index: 20;
 }
 
-/* තනි අප්ග්‍රේඩ් කොටුවක් */
+
 .left-status-panel {
   background: rgba(10, 20, 45, 0.85);
   border: 2px solid #475569;
@@ -223,7 +217,7 @@ body {
   box-shadow: 0 0 15px rgba(0, 0, 0, 0.8);
 }
 
-/* අලුත් කොටු වල Progress bars වල පාට වෙනස් කිරීම (Fire Rate & Armor) */
+
 .progress-fill.fill-fire {
   background: linear-gradient(90deg, #ef4444, #f87171);
   box-shadow: 0 0 8px #f87171;
@@ -299,7 +293,7 @@ body {
 /* --- Step 3: Ship Selection Panel --- */
 .ship-selection-container {
   position: absolute;
-  bottom: 50px; /* Fight බොත්තමට ඉඩ ලබා දීමට මඳක් ඉහළට ගෙන ඇත */
+  bottom: 50px; 
   left: 50%;
   transform: translateX(-50%); 
   display: flex;
@@ -308,7 +302,7 @@ body {
   width: 460px; 
 }
 
-/* SHIPS / DRONE ටැබ් (නිවැරදි කරන ලද කොටස) */
+
 .tabs-container {
   display: flex;
   flex-direction: row; 
@@ -340,7 +334,7 @@ body {
   box-shadow: 0 0 15px rgba(37, 99, 235, 0.5);
 }
 
-/* යානා ලිස්ට් එක (කොටු ටික) */
+
 .ships-list {
   display: flex;
   gap: 12px;
@@ -366,7 +360,7 @@ body {
   position: relative; 
   overflow: hidden; 
   transition: all 0.2s;
-  flex-shrink: 0; /* කොටු තද වී කුඩා වීම වැළැක්වීමට */
+  flex-shrink: 0; 
 }
 
 .ship-card:hover {
@@ -380,7 +374,7 @@ body {
   background: rgba(56, 189, 248, 0.2);
 }
 
-/* පින්තූර සැකසුම */
+
 .ship-img {
   width: 85%;
   height: 85%;
@@ -388,10 +382,10 @@ body {
   display: block;
 }
 
-/* යටින්ම තියෙන FIGHT බොත්තම (එක්වරක් පමණක් නිවැරදිව යොදා ඇත) */
+
 #fightBtn {
   position: relative; 
-  margin-top: 25px; /* මෙනු එකෙන් මඳක් පහළට කර ඇත */
+  margin-top: 25px; 
   z-index: 10;
   font-family: 'Orbitron', sans-serif;
   padding: 15px 80px;
@@ -411,8 +405,8 @@ body {
 /* --- Resource / Currency Bar Styles --- */
 .resource-bar-container {
   position: absolute;
-  bottom: 5px; /* FIGHT බොත්තමට මඳක් උඩින් පිහිටුවීම */
-  right: 10px;   /* දකුණු පැත්තට වෙන්න තැබීම */
+  bottom: 5px; 
+  right: 10px;   
   display: flex;
   gap: 10px;
   z-index: 20;
@@ -446,7 +440,7 @@ body {
   font-weight: bold;
 }
 
-/* සම්පත් 3 සඳහා වර්ණ 3ක් (Energy=Green, Coins=Yellow, Gems=Purple) */
+
 .resource-item.energy .res-icon { background: linear-gradient(135deg, #4ade80, #16a34a); box-shadow: 0 0 5px #4ade80;}
 .resource-item.coins .res-icon { background: linear-gradient(135deg, #facc15, #ca8a04); box-shadow: 0 0 5px #facc15;}
 .resource-item.gems .res-icon { background: linear-gradient(135deg, #a177cc, #9333ea); box-shadow: 0 0 5px #c084fc;}
@@ -461,7 +455,6 @@ body {
   padding-right: 5px;
 }
 
-/* අලුතින් සම්පත් එකතු කරන '+' බොත්තම */
 .res-add {
   background: linear-gradient(135deg, #22c55e, #15803d);
   border: 1px solid #86efac;
@@ -483,7 +476,7 @@ body {
   transform: scale(1.1);
   box-shadow: 0 0 8px #22c55e;
 }
-/* --- Top Navigation Bar එක උඩින්ම තැබීම --- */
+
 .main-nav-bar {
   position: absolute;
   top: 20px;
@@ -491,7 +484,7 @@ body {
   transform: translateX(-50%);
   display: flex;
   gap: 15px;
-  z-index: 100; /* මෙය අනිවාර්යයෙන්ම වැඩි අගයක් දීමට (උඩින්ම පෙන්වීමට) */
+  z-index: 100; 
 }
 
 .nav-item {
@@ -504,7 +497,7 @@ body {
   gap: 8px;
   cursor: pointer;
   transition: all 0.2s;
-  z-index: 101; /* අයිකන් මත ක්ලික් කිරීම පහසු කිරීමට */
+  z-index: 101; 
 }
 
 .nav-item:hover {
@@ -527,7 +520,7 @@ body {
 }
 
 .nav-item.active .nav-icon {
-  width: 45px; /* Active එකේ පින්තූරය ලොකුයි */
+  width: 45px; 
   height: 45px;
 }
 
@@ -546,7 +539,7 @@ body {
 }
 /* --- Dynamic Navigation Styles --- */
 .nav-item .nav-text {
-  display: none; /* මුලින් අකුරු සඟවා තබයි */
+  display: none; 
   color: #fff;
   font-size: 0.65rem;
   font-weight: bold;
@@ -554,16 +547,16 @@ body {
 }
 
 .nav-item.active .nav-text {
-  display: block; /* Active වුණු අයිකන් එකේ අකුරු පෙන්වයි */
+  display: block; 
 }
 
 .nav-item .nav-icon {
-  font-size: 26px; /* සාමාන්‍ය අයිකන් එකක ප්‍රමාණය */
+  font-size: 26px; 
   transition: all 0.2s;
 }
 
 .nav-item.active .nav-icon {
-  font-size: 32px; /* Active වුණු අයිකන් එක ලොකු කරයි */
+  font-size: 32px; 
 }
 
 /* --- Screens Container --- */
@@ -594,7 +587,7 @@ body {
 .back-btn {
   position: absolute;
   bottom: 25px;
-  left: 25px; /* වම් පැත්තේ යට කෙළවරට වන්නට */
+  left: 25px; 
   width: 55px;
   height: 45px;
   background: linear-gradient(180deg, #ef4444, #991b1b);
@@ -620,7 +613,7 @@ body {
   position: fixed;
   top: 0; left: 0; 
   width: 100vw; height: 100vh;
-  background: rgba(0, 0, 0, 0.85); /* කළු පාට අඳුරු පසුබිම */
+  background: rgba(0, 0, 0, 0.85); 
   display: flex;
   justify-content: center;
   align-items: center;
@@ -689,10 +682,9 @@ body {
   box-shadow: 0 0 15px rgba(239, 68, 68, 0.5);
 }
 /* --- Center Ship Preview Styles --- */
-/* මැද යානාව තව ටිකක් උඩට ගැනීම සඳහා top අගය අඩු කිරීම */
 .center-preview-container {
   position: absolute;
-  top: 32%; /* කලින් තිබුණු 42% හෝ 38% වෙනුවට 32% දාන්න */
+  top: 32%; 
   left: 50%;
   transform: translate(-50%, -50%);
   display: flex;
@@ -702,13 +694,12 @@ body {
   width: 350px;
 }
 
-/* දකුණු පැත්තේ කන්ටේනරය සහ බාර් දික් කිරීම */
 .right-stats-container {
   position: absolute;
   top: 52%;
   right: 20px; 
   transform: translateY(-50%);
-  width: 260px; /* මුළු කොටුවම තවත් ටිකක් දිගට (wide) කිරීම */
+  width: 260px; 
   z-index: 20;
 }
 
@@ -721,12 +712,12 @@ body {
   box-shadow: 0 0 15px rgba(0, 0, 0, 0.8);
 }
 
-/* නම සහ බාර් එක එකම පේළියට (Horizontal) තැබීම */
+
 .ship-stats .stat-line {
   display: flex;
-  flex-direction: row; /* එකම පේළියට සැකසීම */
+  flex-direction: row; 
   align-items: center;
-  justify-content: space-between; /* නම වම් කෙළවරටත් බාර් එක දකුණු කෙළවරටත් කිරීම */
+  justify-content: space-between; 
   margin-bottom: 15px;
   color: #cbd5e1;
   font-size: 0.8rem;
@@ -735,9 +726,8 @@ body {
   width: 100%;
 }
 
-/* බාර් එක දිගටම පෙන්වීම සඳහා */
 .ship-stats .stat-bar {
-  width: 62%; /* බාර් එකේ දිග පාලනය කිරීම */
+  width: 62%; 
   height: 10px;
   background: #0f172a;
   border-radius: 5px;
@@ -746,10 +736,9 @@ body {
   margin-top: 0; 
 }
 
-/* යට මෙනුව (Bottom) */
 .ship-selection-container {
   position: absolute;
-  bottom: 40px; /* යටින් ඉඩ තබා ගැනීම */
+  bottom: 40px; 
   left: 50%;
   transform: translateX(-50%); 
   display: flex;
@@ -762,14 +751,14 @@ body {
   color: #38bdf8;
   font-size: 2rem;
   letter-spacing: 5px;
-  margin-top: 50px;   /* උඩ තියෙන මෙනු එකෙන් ඈත් කිරීමට මෙය එකතු කරන්න */
-  margin-bottom: 15px; /* නම සහ යානාව අතර පරතරය */
+  margin-top: 50px;   
+  margin-bottom: 15px; 
   text-shadow: 0 0 15px rgba(56, 189, 248, 0.8);
   text-transform: uppercase;
 }
 
 #previewShipImg {
-  width: 250px; /* පින්තූරයේ ප්‍රමාණය මෙතනින් පාලනය වේ */
+  width: 250px; 
   height: 250px;
   object-fit: contain;
   filter: drop-shadow(0 20px 25px rgba(0,0,0,0.9));
@@ -777,13 +766,11 @@ body {
   transition: opacity 0.3s ease;
 }
 
-/* යානාව පාවෙන ඇනිමේෂන් එක */
 @keyframes floatShip {
   0%, 100% { transform: translateY(0px); }
   50% { transform: translateY(-20px); }
 }
 
-/* යානාවේ Stats පෙන්වන කොටස */
 .ship-stats {
   width: 100%;
   margin-top: 10px;
@@ -822,7 +809,6 @@ body {
   background: linear-gradient(90deg, #10b981, #34d399);
   box-shadow: 0 0 10px #10b981;
 }
-/* --- අලුත් පිටු වල පොදු ස්ට්‍රයිල්ස් (Pages Styles) --- */
 .page-container {
   position: absolute;
   top: 45%;
@@ -913,7 +899,6 @@ body {
   margin-bottom: 20px;
   font-family: 'Orbitron', sans-serif;
 }
-/* මැද කන්ටේනරය (යානාව සහ Stats එකට) */
 .center-preview-container {
   position: absolute;
   top: 36%;
@@ -942,7 +927,6 @@ body {
   filter: drop-shadow(0 15px 20px rgba(0,0,0,0.9));
 }
 
-/* මැදට පැමිණි Stats කොටුවේ හැඩය */
 .ship-stats {
   width: 100%;
   background: rgba(10, 20, 45, 0.9); 
@@ -973,7 +957,6 @@ body {
   overflow: hidden;
   border: 1px solid #334155;
 }
-/* වම් පැත්තේ Stats කන්ටේනරය සැකසීම */
 .left-stats-container {
   position: absolute;
   top: 38%;
@@ -1012,7 +995,6 @@ body {
   border: 1px solid #334155;
 }
 
-/* මැද යානාව සඳහා කන්ටේනරය */
 .center-preview-container {
   position: absolute;
   top: 36%;
@@ -1023,7 +1005,7 @@ body {
   align-items: center;
   z-index: 15;
 }
-/* වම් පැත්තේ Upgrades කන්ටේනරය */
+
 .left-upgrades-container {
     position: absolute;
     top: 45%;
@@ -1036,7 +1018,6 @@ body {
     width: 240px;
 }
 
-/* එක Upgrade කොටුවක හැඩය */
 .upgrade-box {
     background: rgba(10, 20, 45, 0.75);
     border: 1px solid #334155;
@@ -1048,7 +1029,6 @@ body {
     box-shadow: 0 4px 15px rgba(0,0,0,0.6);
 }
 
-/* මාතෘකා වල හැඩය (Title) */
 .upgrade-title {
     color: white;
     font-size: 0.75rem;
@@ -1063,7 +1043,6 @@ body {
 .title-red { border-color: #ef4444; box-shadow: 0 0 10px rgba(239, 68, 68, 0.4); }
 .title-green { border-color: #10b981; box-shadow: 0 0 10px rgba(16, 185, 129, 0.4); }
 
-/* Progress Bar එක */
 .upgrade-bar-bg {
     width: 100%;
     height: 8px;
@@ -1078,7 +1057,6 @@ body {
 .fill-red { background: #ef4444; }
 .fill-green { background: #10b981; }
 
-/* කොළ පාට Coin බොත්තම */
 .upgrade-btn {
     background: linear-gradient(180deg, #22c55e, #166534);
     border: 2px solid #4ade80;
@@ -1099,7 +1077,6 @@ body {
     transform: scale(1.05);
 }
 
-/* කහ පාට 'C' කාසි අයිකනය */
 .coin-icon {
     background: #eab308;
     color: #fff;
@@ -1112,11 +1089,10 @@ body {
     font-size: 0.7rem;
     border: 1px solid #fef08a;
 }
-/* දකුණු පැත්තේ Stats කන්ටේනරය නිවැරදි තැනට සැකසීම */
 .right-stats-container {
     position: absolute;
-    top: 60%; /* උඩ අයිකන් වලට නොවැදී මැද හරියට වන්නට තැබීම */
-    right: 20px; /* දකුණු කෙළවරට තැබීම */
+    top: 60%; 
+    right: 20px; 
     transform: translateY(-50%);
     width: 240px;
     z-index: 20;
@@ -1162,14 +1138,12 @@ body {
     text-align: center;
 }
 
-/* 7 වෙනි දවසේ ලොකු තෑග්ග */
 .reward-day.day-7 {
     grid-column: span 2;
     background: linear-gradient(135deg, rgba(234, 179, 8, 0.2), rgba(220, 38, 38, 0.2));
     border-color: #f59e0b;
 }
 
-/* අද දවස (Active) එකට Glow Effect එක */
 .reward-day.active {
     border-color: #38bdf8;
     box-shadow: 0 0 15px rgba(56, 189, 248, 0.5);
@@ -1184,13 +1158,11 @@ body {
     100% { box-shadow: 0 0 5px rgba(56, 189, 248, 0.4); }
 }
 
-/* දැනටමත් ගත් දවස් (Claimed) */
 .reward-day.claimed {
     border-color: #22c55e;
     opacity: 0.7;
 }
 
-/* ඉදිරි දවස් (Locked) */
 .reward-day.locked {
     opacity: 0.5;
     filter: grayscale(80%);
@@ -1211,7 +1183,6 @@ body {
     justify-content: center;
 }
 
-/* අළු පාට Disabled බොත්තම */
 .btn-gray {
     background: linear-gradient(180deg, #475569, #1e293b) !important;
     border-color: #64748b !important;
@@ -1350,15 +1321,14 @@ body {
     height: 100%;
     object-fit: cover;
     z-index: 1;
-    opacity: 0.15; /* ළාවට පෙනෙන Watermark පෙනුමක් ලබා දීම */
+    opacity: 0.15; 
     pointer-events: none; 
 }
-/* Container එකේ පරණ Background එක ඉවත් করে කලු පැහැ කිරීම */
 .campaign-map-container {
     position: fixed;
     top: 0; left: 0;
     width: 100vw; height: 100vh;
-    background-color: #020617; /* වීඩියෝ එක ලෝඩ් වනතුරු කලු/තද නිල් පැහැයක් පෙන්වීම */
+    background-color: #020617; 
     z-index: 100;
     display: flex;
     justify-content: center;
@@ -1366,7 +1336,6 @@ body {
     overflow: hidden;
 }
 
-/* ලෙවල් සහ ඉරි වීඩියෝ එකට උඩින් පෙන්වීමට z-index වැඩි කිරීම */
 .map-inner {
     position: relative;
     width: 95%; 
@@ -1374,15 +1343,13 @@ body {
     height: 100%;
     max-height: 900px;
     margin: auto;
-    z-index: 5; /* වීඩියෝ එකට වඩා උඩින් */
+    z-index: 5; 
 }
 
-/* මෙතනයි වෙනස: මැප් එකේ පළල ෆෝන් එකක ප්‍රමාණයට (450px) සීමා කරලා මැදට ගත්තා */
-/* PC එකේ තිරය පුරාම මැප් එක විහිදීම */
 .map-inner {
     position: relative;
-    width: 95%; /* තිරයේ පළලින් 95% ක් ගනී */
-    max-width: 1400px; /* PC මොනිටරයට සරිලන සේ විශාල කර ඇත */
+    width: 95%; 
+    max-width: 1400px; 
     height: 100%;
     max-height: 900px;
     margin: auto;
@@ -1394,11 +1361,11 @@ body {
     width: 100%; height: 100%; 
     z-index: 1; 
 }
-/* වම් පැත්තේ පාවෙන අයිකන් තිරයේ අයිනටම ගැනීම */
+
 .map-side-icons {
-    position: fixed; /* තිරයට සාපේක්ෂව පිහිටුවීම (කොටුවෙන් පිටතට ගැනීම) */
-    top: 50px; /* ඉහළ සිට පරතරය */
-    left: 20px; /* වම් අයිනටම ගැනීම */
+    position: fixed; 
+    top: 50px; 
+    left: 20px; 
     display: flex; 
     flex-direction: column; 
     gap: 20px; 
@@ -1416,7 +1383,6 @@ body {
     z-index: 5; cursor: pointer;
 }
 
-/* PC එකට ගැළපෙන සේ රවුම් විශාල කිරීම */
 .node-circle {
     width: 55px; height: 55px; border-radius: 50%;
     background: radial-gradient(circle at 30% 30%, #94a3b8, #334155, #0f172a);
@@ -1433,10 +1399,8 @@ body {
     border-color: #ef4444; 
 }
 
-/* සමත් වූ ලෙවල් (Cleared) */
 .node-circle.cleared { border-color: #22c55e; box-shadow: 0 0 15px rgba(34, 197, 94, 0.6); }
 
-/* දැනට සෙල්ලම් කරන ලෙවල් එක (Active) */
 .node-circle.active-level { 
     border-color: #38bdf8; 
     transform: scale(1.15); 
@@ -1448,7 +1412,6 @@ body {
     100% { box-shadow: 0 0 10px #38bdf8; } 
 }
 
-/* අගුළු දැමූ ලෙවල් (Locked) */
 .node-circle.locked { filter: grayscale(100%) brightness(50%); cursor: not-allowed; border-color: #475569; }
 .node-circle:hover:not(.locked) { transform: scale(1.1); filter: brightness(1.2); }
 /* --- LEVEL DIFFICULTY POPUP --- */
@@ -1490,11 +1453,8 @@ body {
 }
 .play-action-btn:hover { transform: scale(1.05); background: linear-gradient(180deg, #38bdf8, #0ea5e9); }
 .energy-cost { background: #16a34a; padding: 2px 8px; border-radius: 12px; font-size: 0.9rem; }
-/* =========================================
-   🚀 MAP ANIMATIONS (ලෙවල් සඳහා ඇනිමේෂන්)
-========================================= */
 
-/* 1. නිල් පාට ඉරි දිගේ ශක්තිය ගමන් කිරීම (Energy Flow) */
+
 .map-path polyline {
     animation: flowDash 15s linear infinite;
 }
@@ -1502,25 +1462,22 @@ body {
     to { stroke-dashoffset: -100; }
 }
 
-/* 2. ලෙවල් කොටස් උඩ පහළ පාවීම (Floating Effect) */
 .level-node {
     animation: floatNode 3s ease-in-out infinite;
 }
-/* ඉරට්ටේ සහ ඔත්තේ ලෙවල් වෙනස් වෙලාවල් වල පාවීමට */
+
 .level-node:nth-child(even) { animation-delay: 1.5s; }
 .level-node:nth-child(3n) { animation-delay: 0.7s; }
 
 @keyframes floatNode {
     0%, 100% { margin-top: 0px; }
-    50% { margin-top: -10px; } /* පික්සල් 10ක් උඩට යයි */
+    50% { margin-top: -10px; } 
 }
 
-/* 3. Active ලෙවල් එකට Radar Ping (තරංග) ඇනිමේෂන් එක */
 .node-circle.active-level { 
     border-color: #38bdf8; 
     transform: scale(1.15); 
     position: relative;
-    /* pulse-blue ඇනිමේෂන් එක කලින් තිබුණා නම් ඒක මෙතනින් ඉවත් කළ හැක */
 }
 .node-circle.active-level::after {
     content: '';
@@ -1536,7 +1493,6 @@ body {
     100% { transform: scale(1.6); opacity: 0; }
 }
 
-/* 4. Boss ලෙවල් වල භයානක රතු පාට Glow වීම (5, 10, 15) */
 .node-circle.boss {
     animation: bossPulse 2s infinite alternate;
 }
@@ -1545,7 +1501,6 @@ body {
     100% { box-shadow: 0 0 25px #ef4444, inset 0 0 15px #ef4444; border-color: #f87171; }
 }
 
-/* 5. 20 වෙනි Final Boss ලෙවල් එකට Golden Glow එකක් */
 .level-node[data-level="20"] .node-circle.boss {
     animation: finalBossPulse 2s infinite alternate !important;
 }
@@ -1553,45 +1508,35 @@ body {
     0% { box-shadow: 0 0 15px #facc15, inset 0 0 5px #facc15; border-color: #facc15; }
     100% { box-shadow: 0 0 40px #facc15, inset 0 0 20px #facc15; border-color: #fef08a; }
 }
-/* =========================================
-   🚀 BOSS LEVEL GLOW FIX (අළු පාට වීම වැළැක්වීම)
-========================================= */
 
-/* Boss ලෙවල් අගුළු වැටී (Locked) තිබුණත් අළු පාට නොවී රතු/රන් පාට පෙන්වීමට */
 .node-circle.boss.locked {
     filter: grayscale(0%) brightness(80%) !important;
 }
 
-/* 5, 10, 15 ලෙවල් සඳහා රතු පාට Glow වීම (අනෙකුත් වර්ණ යටපත් කිරීම) */
 .node-circle.boss {
     animation: bossPulse 1.5s infinite alternate !important;
     background: radial-gradient(circle at 30% 30%, #7f1d1d, #450a0a, #000000) !important;
 }
 
-/* 20 වෙනි ලෙවල් එක සඳහා රන් පාට Golden Glow එක */
 .level-node[data-level="20"] .node-circle.boss {
     animation: finalBossPulse 1.5s infinite alternate !important;
     background: radial-gradient(circle at 30% 30%, #a16207, #422006, #000000) !important;
 }
 
-/* රතු පාට ඇනිමේෂන් රාමුව */
 @keyframes bossPulse {
     0% { box-shadow: 0 0 10px #ef4444, inset 0 0 5px #ef4444; border-color: #ef4444 !important; }
     100% { box-shadow: 0 0 35px #ef4444, inset 0 0 20px #ef4444; border-color: #f87171 !important; }
 }
 
-/* රන් පාට ඇනිමේෂන් රාමුව */
 @keyframes finalBossPulse {
     0% { box-shadow: 0 0 15px #facc15, inset 0 0 5px #facc15; border-color: #facc15 !important; }
     100% { box-shadow: 0 0 50px #facc15, inset 0 0 25px #facc15; border-color: #fef08a !important; }
 }
-/* --- RESOURCE BAR එක හැමවිටම තිරයේ උඩින් පෙන්වීම --- */
 .resource-bar-container {
     position: fixed !important;
-    z-index: 10000 !important; /* මැප් එකටත් වඩා උඩින් පෙන්වීමට */
+    z-index: 10000 !important; 
     pointer-events: auto;
 }
-/* ගේම් එක ප්ලේ වන අවස්ථාවේ Canvas එක සම්පූර්ණයෙන්ම උඩට ගෙන ඒම */
 canvas.game-active {
     position: fixed !important;
     top: 0 !important;
@@ -1600,4 +1545,5 @@ canvas.game-active {
     height: 100vh !important;
     z-index: 9998 !important;
     pointer-events: auto;
+} 
 }

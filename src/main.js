@@ -625,7 +625,6 @@ helpBtn.addEventListener('click', () => {
     if(actionPopupAction) {
         actionPopupAction.style.display = 'block'; 
         actionPopupAction.innerText = 'GOT IT!';
-        // GOT IT බටන් එකේ ස්ටයිල් එක පැහැදිලි කොළ පාටට හැදුවා
         actionPopupAction.style.background = 'linear-gradient(180deg, #22c55e, #166534)';
         actionPopupAction.style.border = '2px solid #4ade80';
         actionPopupAction.style.color = 'white';

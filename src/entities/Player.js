@@ -13,7 +13,6 @@ export class Player {
 
         const loader = new GLTFLoader();
         
-        // ෆයිල් නමේ ස්පේස් (Spaces) තිබුණත් ප්‍රශ්නයක් නොවෙන්න encodeURI පාවිච්චි කර ඇත
         const modelUrl = encodeURI('/' + shipModelName);
 
         loader.load(
@@ -21,14 +20,13 @@ export class Player {
             (gltf) => {
                 const model = gltf.scene;
                 
-                // මොඩල් එක පේන්නේ නැත්නම් ප්‍රමාණය මෙතනින් වැඩි කරන්න (උදා: 2 හෝ 3)
                 model.scale.set(1.5, 1.5, 1.5); 
                 
                 this.mesh.add(model);
             },
             undefined,
             (error) => {
-                console.error('3D යානය ලෝඩ් වීමේ දෝෂයක්:', error);
+                console.error('Lord Error:', error);
             }
         );
 
